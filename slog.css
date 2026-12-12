@@ -1,0 +1,90 @@
+.meni{
+    display: flex;       
+    align-items: center;   
+    padding: 2%;
+    margin: 0;
+    background-color: white;
+    box-shadow: 0 7px 7px -7px rgb(63, 63, 63);
+
+}
+
+.logo{
+    width:200px;
+    margin-right: 40%;
+}
+
+.navigacija{
+    display: flex;
+    gap: 80px;
+}
+
+.navigacija a {
+    font-size: 20px;
+}
+
+a:hover{
+    color: #e61d2b;
+}
+
+body{
+    background-color: #f7dfdf;
+    margin: 0;
+    
+    font-family: "Montserrat", sans-serif;
+    font-optical-sizing: 14px;
+    font-weight: 500;
+    font-style: normal;
+    color: black;
+
+}
+
+a {
+    text-decoration: none;
+    color: black;
+}
+
+.okvir_blagovne_znamke{
+    display: flex;
+    margin-top: 3%;
+    margin-right: 3%;
+    margin-bottom: 3%;
+}
+
+.znamke_imena {
+    box-shadow: 0 0 7px 0 rgb(63, 63, 63);    
+    padding: 4%;
+    background-color: white;
+    border-radius: 15px;
+
+}
+
+.znamke_opis_in_slika{
+    display: flex;
+    box-shadow: 0 0 7px 0 rgb(63, 63, 63);
+    padding: 2%;
+    margin-left: 3%;
+    background-color: white;
+    border-radius: 15px;
+}
+
+.znamke_opis_in_slika img{
+    width: 500px;
+    height: 500px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.znamke_naslov_in_opis{
+    display: block;
+    padding-right: 3%;
+    margin-top: 6%;
+}
+
+footer{
+    font-size: 11px;
+    color: black;
+    background-color: #ebbfbf;
+    padding: 1%;
+    text-align: center;
+    box-shadow: 0 -7px 7px -7px rgb(63, 63, 63);
+}
