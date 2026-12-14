@@ -1,0 +1,161 @@
+.meni{
+    display: flex;       
+    align-items: center;   
+    padding: 2%;
+    margin: 0;
+    background-color: white;
+    box-shadow: 0 7px 7px -7px rgb(63, 63, 63);
+
+}
+
+.logo{
+    width:200px;
+    margin-right: 40%;
+}
+
+.navigacija{
+    display: flex;
+    gap: 80px;
+}
+
+.navigacija a {
+    font-size: 20px;
+}
+
+a:hover{
+    color: #e61d2b;
+}
+
+body{
+    background-color: #f7dfdf;
+    margin: 0;
+    
+    font-family: "Montserrat", sans-serif;
+    font-optical-sizing: 14px;
+    font-weight: 500;
+    font-style: normal;
+    color: black;
+
+}
+
+a {
+    text-decoration: none;
+    color: black;
+}
+
+.okvir_blagovne_znamke{
+    display: flex;
+    margin-top: 3%;
+    margin-right: 3%;
+    margin-bottom: 3%;
+}
+
+.znamke_imena {
+    box-shadow: 0 0 7px 0 rgb(63, 63, 63);    
+    padding: 4%;
+    background-color: white;
+    border-radius: 15px;
+
+}
+
+.znamke_opis_in_slika{
+    display: flex;
+    box-shadow: 0 0 7px 0 rgb(63, 63, 63);
+    padding: 2%;
+    margin-left: 3%;
+    background-color: white;
+    border-radius: 15px;
+}
+
+.znamke_opis_in_slika img{
+    width: 500px;
+    height: 500px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.znamke_naslov_in_opis{
+    display: block;
+    padding-right: 3%;
+    margin-top: 6%;
+}
+
+footer{
+    font-size: 11px;
+    color: black;
+    background-color: #ebbfbf;
+    padding: 1%;
+    text-align: center;
+    box-shadow: 0 -7px 7px -7px rgb(63, 63, 63);
+}
+
+
+
+
+
+
+.hero { 
+    display: flex;
+    align-items: center;
+    gap: 5%;
+    margin: 3%;
+    padding: 3%;
+    background-color: white;
+    box-shadow: 0 0 7px 0 rgb(63, 63, 63);
+    border-radius: 15px;
+}
+
+.hero_besedilo {
+    flex: 1;
+}
+
+.hero_besedilo h2 {
+    font-size: 32px;
+}
+
+.hero_slika {
+    width: 50%;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.gumb {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 25px;
+    border: 2px solid #e61d2b;
+    border-radius: 15px;
+    color: #e61d2b;
+    font-weight: 700;
+}
+
+.gumb:hover {
+    background-color: #e61d2b;
+    color: white;
+}
+
+.pijace_okvir {
+    margin: 3%;
+}
+
+.pijace_okvir h3 {
+    font-size: 22px;
+}
+
+.pijace_vrstica {
+    display: flex;
+    gap: 2%;
+}
+
+.pijace_vrstica a {
+    flex: 1;
+}
+
+.pijace_vrstica img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 0 7px 0 rgb(63, 63, 63);
+}
