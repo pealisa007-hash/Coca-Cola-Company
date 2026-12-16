@@ -1,0 +1,310 @@
+\documentclass[a4paper,12pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[slovene]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+
+\hypersetup{colorlinks=true, linkcolor=black, urlcolor=blue}
+\captionsetup{font=small, labelfont=bf}
+
+% Koda in ukazi
+\lstset{
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    frame=single,
+    backgroundcolor=\color{gray!8},
+    showstringspaces=false,
+    literate={č}{{\v{c}}}1 {š}{{\v{s}}}1 {ž}{{\v{z}}}1 {Č}{{\v{C}}}1 {Š}{{\v{S}}}1 {Ž}{{\v{Z}}}1
+}
+
+% Slika: poišče datoteko v mapah posnetki/, dokumentacija/posnetki/, files/ ali v isti mapi.
+% Če je ne najde, prikaže okvir z imenom manjkajoče slike.
+% Uporaba: \slika{ime-slike.png}{Podnapis}{oznaka}
+\newcommand{\vstavislikoizpoti}[1]{\includegraphics[width=0.95\textwidth]{#1}}
+\newcommand{\slika}[3]{%
+    \begin{figure}[H]
+        \centering
+        \IfFileExists{posnetki/#1}{\vstavislikoizpoti{posnetki/#1}}{%
+        \IfFileExists{dokumentacija/posnetki/#1}{\vstavislikoizpoti{dokumentacija/posnetki/#1}}{%
+        \IfFileExists{#1}{\vstavislikoizpoti{#1}}{%
+        \IfFileExists{files/#1}{\vstavislikoizpoti{files/#1}}{%
+            \fbox{\parbox{0.9\textwidth}{\centering\vspace{2cm}\textit{Manjka slika:} \texttt{\detokenize{#1}}\\[2pt]\small (iskano v: posnetki/, files/ in isti mapi kot .tex)\vspace{2cm}}}%
+        }}}}
+        \caption{#2}
+        \label{#3}
+    \end{figure}%
+}
+
+\title{\textbf{Dokumentacija spletne strani\\Coca-Cola Company}}
+\author{%
+    Nataša Lorber \\
+    Alisa Peklar \\
+    Ajda Kambič
+}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+\newpage
+
+\tableofcontents
+\newpage
+
+%------------------------------------------------------------
+\section{Uvod}
+%------------------------------------------------------------
+
+Dokumentacija opisuje spletno stran o podjetju The Coca-Cola Company, ki je
+nastala kot skupinski šolski projekt. Stran je statična in jo sestavlja nekaj
+medsebojno povezanih HTML datotek z enotno obliko, ki jo določa skupna CSS
+datoteka. Projekt smo razvijali v skupnem Git repozitoriju na GitHubu, vsak član
+na svoji veji, delo pa smo na koncu združili v vejo \texttt{main}.
+
+\subsection{Kratek opis spletne strani}
+
+Stran predstavlja podjetje Coca-Cola in nekatere njegove blagovne znamke.
+Obiskovalec se po strani premika s pomočjo menija na vrhu, ki je prisoten na
+vseh straneh. Stran je sestavljena iz naslednjih delov:
+
+\begin{itemize}
+    \item \textbf{Domov} (\texttt{index.html}): začetna stran z uvodnim delom
+    (\textit{hero}), gumbom in vrstico pijač.
+    \item \textbf{O podjetju} (\texttt{o-podjetju.html}): predstavitev podjetja,
+    njegove zgodovine, poslovanja in izdelkov.
+    \item \textbf{Blagovne znamke} (\texttt{blagovne-znamke.html}): opis pijače
+    Coca-Cola s stranskim seznamom ostalih blagovnih znamk.
+    \item \textbf{Podstrani pijač} (mapa \texttt{pijače}): posamezne strani za
+    blagovne znamke Fanta, Sprite, Smartwater, Schweppes in Powerade.
+\end{itemize}
+
+%------------------------------------------------------------
+\section{Tehnični del}
+%------------------------------------------------------------
+
+\subsection{Struktura projekta}
+
+Repozitorij vsebuje naslednje mape in datoteke:
+
+\begin{lstlisting}
+Coca-Cola-Company/
+|-- .github/            (nastavitve za GitHub, workflow za objavo)
+|-- dokumentacija/      (LaTeX dokumentacija in posnetki zaslona)
+|-- pijace/             (podstrani posameznih pijac)
+|-- slike/              (slike in logotipi, uporabljeni na straneh)
+|-- .gitignore          (datoteke, ki jih Git ne spremlja)
+|-- README.md           (kratek opis projekta)
+|-- FUNKCIONALNOSTI.md  (seznam funkcionalnosti strani)
+|-- index.html          (domaca stran)
+|-- o-podjetju.html     (stran O podjetju)
+|-- blagovne-znamke.html (stran Blagovne znamke)
+|-- slog.css            (skupna oblika vseh strani)
+\end{lstlisting}
+
+\noindent V repozitoriju je dejansko mapa poimenovana \texttt{pijače} (s šumnikom),
+v zgornjem prikazu je zaradi izpisa zapisana brez njega.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{@{}p{4.6cm}p{10cm}@{}}
+        \toprule
+        \textbf{Datoteka / mapa} & \textbf{Namen} \\
+        \midrule
+        \texttt{index.html} & Začetna stran z uvodnim delom, gumbom in vrstico pijač. \\
+        \texttt{o-podjetju.html} & Predstavitev podjetja: zgodovina, poslovanje, izdelki. \\
+        \texttt{blagovne-znamke.html} & Stran o pijači Coca-Cola s seznamom blagovnih znamk. \\
+        \texttt{pijače/} & Podstrani za Fanto, Sprite, Smartwater, Schweppes in Powerade. \\
+        \texttt{slog.css} & Skupna oblika: pisava, meni, razporeditev, noga. \\
+        \texttt{slike/} & Logotip podjetja in slike pijač. \\
+        \texttt{.gitignore} & Seznam datotek, ki jih Git izpusti (pomožne datoteke LaTeXa, sistemske datoteke, nastavitve urejevalnika). \\
+        \texttt{.github/} & Workflow za samodejno objavo na GitHub Pages. \\
+        \texttt{README.md} & Kratek opis repozitorija. \\
+        \texttt{FUNKCIONALNOSTI.md} & Seznam funkcionalnosti spletne strani. \\
+        \texttt{dokumentacija/} & LaTeX dokumentacija in posnetki zaslona. \\
+        \bottomrule
+    \end{tabular}
+    \caption{Struktura repozitorija in namen posameznih datotek.}
+    \label{tab:struktura}
+\end{table}
+
+\subsection{Opis posameznih strani in povezave med njimi}
+
+Vse strani imajo enak glavni del (meni) z logotipom in tremi povezavami:
+\textbf{Domov}, \textbf{O podjetju} in \textbf{Blagovne znamke}. Na dnu vsake
+strani je noga z opombo, da je stran narejena za šolske namene.
+
+\paragraph{Domov (\texttt{index.html}).}
+Začetna stran z uvodnim delom (\textit{hero}) z naslovom \textit{Osvežitev od
+leta 1886}, kratkim opisom podjetja in gumbom \textit{Pokaži več}. Pod njim je
+razdelek \textit{Naše pijače} z vrstico slik pijač, ki obiskovalca vodijo naprej
+na druge strani.
+
+\paragraph{O podjetju (\texttt{o-podjetju.html}).}
+Vsebuje razdelke Zgodovina, Poslovanje, Izdelki, Ikoničen zunanji videz in
+Zanimivost ter sliko Coca-Cole. Dostopna je iz menija.
+
+\paragraph{Blagovne znamke (\texttt{blagovne-znamke.html}).}
+Na levi je seznam blagovnih znamk (Coca-Cola, Fanta, Sprite, Smartwater,
+Schweppes, Powerade), na desni opis pijače Coca-Cola s sliko. Povezave v seznamu
+vodijo na podstrani v mapi \texttt{pijače}.
+
+\paragraph{Podstrani pijač (\texttt{pijače/*.html}).}
+Vsaka podstran predstavlja eno blagovno znamko. Podstrani imajo enak meni in
+enak stranski seznam, zato se lahko obiskovalec med pijačami in glavnimi
+stranmi prosto premika.
+
+\subsubsection*{Shema povezav}
+
+\begin{lstlisting}
+index.html -------------> o-podjetju.html
+    |                          ^
+    |                          |  (meni na vseh straneh)
+    v                          |
+blagovne-znamke.html <---------+
+    |
+    +--> pijace/fanta.html
+    +--> pijace/sprite.html
+    +--> pijace/smartwater.html
+    +--> pijace/schweppes.html
+    +--> pijace/powerade.html
+\end{lstlisting}
+
+\subsection{Uporabljene tehnologije in orodja}
+
+\begin{itemize}
+    \item \textbf{HTML5}: struktura posameznih strani.
+    \item \textbf{CSS3}: oblikovanje, razporeditev elementov in barve
+    (datoteka \texttt{slog.css}).
+    \item \textbf{Google Fonts (Montserrat)}: pisava spletne strani.
+    \item \textbf{Git} (ukazna vrstica, Git Bash): verzioniranje kode, delo na
+    vejah in združevanje v \texttt{main}.
+    \item \textbf{GitHub}: oddaljen repozitorij za skupinsko delo.
+    \item \textbf{GitHub Actions in GitHub Pages}: samodejna objava strani.
+    \item \textbf{Visual Studio Code} z razširitvijo \textit{Live Server}:
+    urejanje kode in predogled strani.
+    \item \textbf{\LaTeX}: priprava te dokumentacije.
+\end{itemize}
+
+\subsection{Postopek prenosa in odpiranja projekta}
+
+\paragraph{1. Prenos repozitorija.}
+Projekt prenesemo s ukazom \texttt{git clone}:
+
+\begin{lstlisting}[language=bash]
+git clone https://github.com/pealisa007-hash/Coca-Cola-Company.git
+cd Coca-Cola-Company
+\end{lstlisting}
+
+Alternativa je gumb \textit{Code} $\rightarrow$ \textit{Download ZIP} na strani
+repozitorija, nato razpakiranje mape.
+
+\paragraph{2. Odpiranje strani.}
+Na voljo sta dva načina:
+\begin{enumerate}[label=(\alph*)]
+    \item V mapi projekta dvakrat kliknemo na datoteko \texttt{index.html}, da
+    se odpre v brskalniku.
+    \item V programu Visual Studio Code odpremo mapo projekta
+    (\textit{File} $\rightarrow$ \textit{Open Folder}), z desnim klikom na
+    \texttt{index.html} izberemo \textit{Open with Live Server}. Stran se
+    samodejno osveži ob vsaki spremembi.
+\end{enumerate}
+
+\paragraph{3. Spletna objava.}
+Stran je objavljena tudi na GitHub Pages, in sicer na naslovu
+\url{https://pealisa007-hash.github.io/Coca-Cola-Company/}.
+
+\paragraph{Pogoji za pravilen prikaz.}
+Datoteke \texttt{slog.css}, mapa \texttt{slike} in mapa \texttt{pijače} morajo
+ostati na svojem mestu v korenu projekta, sicer se stil in slike ne prikažejo.
+
+\subsection{Delo z Gitom}
+
+Vsak član je repozitorij prenesel na svoj računalnik (\texttt{git clone}) in delal na svoji veji
+(\texttt{natasa}, \texttt{alisa}, \texttt{ajda}). Spremembe smo prenesli z
+ukazi \texttt{git add}, \texttt{git commit} in \texttt{git push}, nato smo
+veje združili v \texttt{main}:
+
+\begin{lstlisting}[language=bash]
+git checkout main
+git pull
+git merge ime-veje
+git push origin main
+\end{lstlisting}
+
+Datoteka \texttt{.gitignore} iz repozitorija izključuje pomožne datoteke, ki
+nastanejo pri prevajanju \LaTeX\ dokumenta (npr. \texttt{*.aux}, \texttt{*.log},
+\texttt{*.toc}), sistemske datoteke in nastavitve urejevalnikov.
+
+%------------------------------------------------------------
+\section{Navodila za uporabo}
+%------------------------------------------------------------
+
+\subsection{Premikanje po strani}
+
+Na vrhu vsake strani je meni z logotipom Coca-Cole in tremi povezavami.
+S klikom na povezavo obiskovalec preide na izbrano stran. Ob dnu strani je noga
+z opombo, da je stran narejena za šolske namene in da so vse blagovne znamke
+last njihovih lastnikov.
+
+\subsection{Posamezne strani in njihova uporaba}
+
+\subsubsection{Domov}
+
+Domača stran (slika~\ref{fig:domov}) obiskovalca pozdravi z uvodnim delom
+\textit{Osvežitev od leta 1886}, kratkim opisom podjetja in gumbom
+\textit{Pokaži več}. Pod njim je razdelek \textit{Naše pijače} s karticami
+pijač. S klikom na povezave v meniju, gumb ali kartice lahko obiskovalec
+odpre ostale strani.
+
+\slika{domov.png}{Domača stran (\texttt{index.html}).}{fig:domov}
+
+\subsubsection{O podjetju}
+
+Stran O podjetju (slika~\ref{fig:o-podjetju}) vsebuje besedilo o podjetju,
+razdeljeno na razdelke Zgodovina, Poslovanje, Izdelki, Ikoničen zunanji videz
+in Zanimivost. Obiskovalec stran pregleduje z drsenjem navzdol, na desni strani
+je slika izdelka.
+
+\slika{o-podjetju.png}{Stran O podjetju (\texttt{o-podjetju.html}).}{fig:o-podjetju}
+
+\subsubsection{Blagovne znamke}
+
+Stran Blagovne znamke (slika~\ref{fig:blagovne-znamke}) ima na levi seznam
+blagovnih znamk. S klikom na posamezno znamko obiskovalec odpre njeno
+podstran, na desni pa si ogleda opis in sliko pijače Coca-Cola.
+
+\slika{blagovne-znamke.png}{Stran Blagovne znamke (\texttt{blagovne-znamke.html}).}{fig:blagovne-znamke}
+
+\subsubsection{Podstrani pijač}
+
+Vsaka podstran predstavlja eno blagovno znamko. Obiskovalec se lahko z menijem
+ali s stranskim seznamom vrne na ostale strani oziroma preide na drugo pijačo.
+
+\slika{fanta.png}{Podstran Fanta (\texttt{pijače/fanta.html}).}{fig:fanta}
+\slika{sprite.png}{Podstran Sprite (\texttt{pijače/sprite.html}).}{fig:sprite}
+\slika{smartwater.png}{Podstran Smartwater (\texttt{pijače/smartwater.html}).}{fig:smartwater}
+\slika{schweppes.png}{Podstran Schweppes (\texttt{pijače/schweppes.html}).}{fig:schweppes}
+\slika{powerade.png}{Podstran Powerade (\texttt{pijače/powerade.html}).}{fig:powerade}
+
+%------------------------------------------------------------
+\section{Zaključek}
+%------------------------------------------------------------
+
+Projekt je omogočil spoznavanje osnov HTML in CSS ter skupinskega dela z
+Gitom: delo na ločenih vejah, redne commite z opisnimi sporočili, združevanje
+vej in razreševanje konfliktov. Stran je dostopna na GitHub Pages, izvorna
+koda in dokumentacija pa sta shranjeni v skupnem repozitoriju.
+
+\end{document}
